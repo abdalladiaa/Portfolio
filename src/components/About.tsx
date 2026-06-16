@@ -5,9 +5,7 @@ import { motion } from "framer-motion";
 import {
   GraduationCap,
   Briefcase,
-  Users,
   Rocket,
-  ChevronRight,
   Code2,
 } from "lucide-react";
 import { FaDribbble, FaGithub, FaLinkedin, FaTwitter } from "react-icons/fa";

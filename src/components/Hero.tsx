@@ -22,16 +22,19 @@ export default function Hero() {
       id="home"
       className="relative min-h-screen flex items-center justify-center pt-28 lg:pt-20 overflow-hidden"
     >
+      {/* Background Orbs */}
       <div className="absolute top-20 -left-20 w-72 h-72 md:w-96 md:h-96 bg-primary/20 rounded-full blur-[100px] animate-pulse -z-10" />
       <div className="absolute bottom-20 -right-20 w-72 h-72 md:w-96 md:h-96 bg-secondary/20 rounded-full blur-[100px] animate-pulse delay-700 -z-10" />
 
       <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        {/* Left Content Column */}
         <motion.div
           initial={{ opacity: 0, x: -50 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8 }}
           className="text-center lg:text-left order-2 lg:order-1"
         >
+          {/* Availability Badge */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -40,11 +43,12 @@ export default function Hero() {
           >
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-accent"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
             </span>
-            <span>Available for new opportunities</span>
+            <span className="text-muted-foreground">Available for new opportunities</span>
           </motion.div>
 
+          {/* Main Heading with your Global Gradient */}
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -52,20 +56,21 @@ export default function Hero() {
             className="text-5xl md:text-7xl lg:text-8xl font-black leading-tight mb-6"
           >
             Design <br />
-            <span className="gradient-text">Experiences.</span>
+            <span className="text-primary">Experiences.</span>
           </motion.h1>
 
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4 }}
-            className="text-base md:text-lg text-muted max-w-lg mx-auto lg:mx-0 mb-10 leading-relaxed"
+            className="text-base md:text-lg text-muted-foreground max-w-lg mx-auto lg:mx-0 mb-10 leading-relaxed"
           >
             I&apos;m{" "}
-            <span className="text-foreground font-bold">{personal.name}</span>,{" "}
+            <span className="text-primary font-bold">{personal.name}</span>,{" "}
             {personal.tagline} {personal.subtitle}
           </motion.p>
 
+          {/* Action Buttons */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -74,7 +79,7 @@ export default function Hero() {
           >
             <button
               onClick={() => scrollToSection("projects")}
-              className="group bg-primary hover:bg-primary/90 text-white px-6 md:px-8 py-3 md:py-4 rounded-2xl font-bold flex items-center space-x-3 transition-all hover:scale-105 shadow-xl shadow-primary/25 cursor-pointer"
+              className="group bg-primary hover:bg-primary/90 text-primary-foreground px-6 md:px-8 py-3 md:py-4 rounded-2xl font-bold flex items-center space-x-3 transition-all hover:scale-105 shadow-xl shadow-primary/25 cursor-pointer"
             >
               <span>View Projects</span>
               <ArrowRight
@@ -96,6 +101,7 @@ export default function Hero() {
             </a>
           </motion.div>
 
+          {/* Social Links */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -107,7 +113,7 @@ export default function Hero() {
                 href={social.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-muted hover:text-primary transition-colors p-2 hover:bg-white/5 rounded-xl"
+                className="text-muted-foreground hover:text-primary transition-colors p-2 hover:bg-white/5 rounded-xl"
               >
                 <FaGithub size={24} />
               </a>
@@ -117,7 +123,7 @@ export default function Hero() {
                 href={social.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-muted hover:text-primary transition-colors p-2 hover:bg-white/5 rounded-xl"
+                className="text-muted-foreground hover:text-primary transition-colors p-2 hover:bg-white/5 rounded-xl"
               >
                 <FaLinkedin size={24} />
               </a>
@@ -125,6 +131,7 @@ export default function Hero() {
           </motion.div>
         </motion.div>
 
+        {/* Right Image Column */}
         <motion.div
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -149,7 +156,7 @@ export default function Hero() {
                 <h3 className="text-xl lg:text-2xl font-bold mb-1 lg:mb-2 text-foreground truncate">
                   {personal.title}
                 </h3>
-                <p className="text-xs lg:text-sm text-muted flex items-center gap-2">
+                <p className="text-xs lg:text-sm text-muted-foreground flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
                   {personal.location}
                 </p>
@@ -163,7 +170,7 @@ export default function Hero() {
         onClick={() => scrollToSection("about")}
         animate={{ y: [0, 10, 0] }}
         transition={{ duration: 2, repeat: Infinity }}
-        className="absolute bottom-6 md:bottom-10 left-1/2 -translate-x-1/2 text-muted cursor-pointer hover:text-primary transition-colors z-20"
+        className="absolute bottom-6 md:bottom-10 left-1/2 -translate-x-1/2 text-muted-foreground cursor-pointer hover:text-primary transition-colors z-20"
         aria-label="Scroll to About Section"
       >
         <div className="w-6 h-10 border-2 border-border rounded-full flex justify-center p-1">

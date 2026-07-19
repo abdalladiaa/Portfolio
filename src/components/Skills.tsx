@@ -3,7 +3,6 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { portfolioData } from "@/userData/portfolio-data";
-// استيراد الأيقونات
 import {
   SiReact, SiNextdotjs, SiTypescript, SiTailwindcss,
   SiFramer, SiRedux, SiHtml5, SiJavascript,
@@ -16,7 +15,6 @@ import { TbLock, TbComponents } from "react-icons/tb";
 import { Cpu, Code2, Layout, Zap, Database } from "lucide-react";
 import { DiCss3 } from "react-icons/di";
 
-// فانكشن ربط الاسم بالأيقونة مع الألوان الرسمية
 const getIcon = (skillName: string) => {
   const icons: { [key: string]: React.ReactNode } = {
     "HTML5": <SiHtml5 className="text-[#E34F26]" />,
@@ -52,6 +50,7 @@ const getIcon = (skillName: string) => {
 
 export default function Skills() {
   const { skills } = portfolioData;
+  const [sanitySkills, setSanitySkills] = React.useState(null);
 
   const categories = [
     { title: "Development", items: skills.frontend, icon: <Layout size={20} /> },

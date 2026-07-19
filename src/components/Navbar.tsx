@@ -1,8 +1,8 @@
 "use client";
-import { useTheme } from "@/components/ThemeProvider";
 import { Sun, Moon, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { portfolioData } from "@/userData/portfolio-data";
+import { useTheme } from "next-themes";
 
 const navItems = [
   { id: "home", label: "Home" },
@@ -13,114 +13,93 @@ const navItems = [
 ];
 
 export default function Navbar() {
-  const [isScrolled, setIsScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
-  const { theme, toggleTheme } = useTheme();
   const { personal } = portfolioData;
+  const { setTheme, theme , systemTheme } = useTheme();
+
   const [firstName, lastName] = personal.name.split(" ");
-  const [mounted, setMounted] = useState(false);
 
-  useEffect(() => {
-    setMounted(true);
-    const handleScroll = () => setIsScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  useEffect(() => {
-    const observers: IntersectionObserver[] = [];
-    const sections = navItems.map((item) => document.getElementById(item.id)).filter(Boolean);
-
-    const observerCallback = (entries: IntersectionObserverEntry[]) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          setActiveSection(entry.target.id);
-        }
-      });
-    };
-
-    const observer = new IntersectionObserver(observerCallback, {
-      rootMargin: "-20% 0px -70% 0px",
-      threshold: 0,
-    });
-
-    sections.forEach((section) => {
-      if (section) observer.observe(section);
-    });
-
-    return () => {
-      observers.forEach((obs) => obs.disconnect());
-      observer.disconnect();
-    };
-  }, [mounted]);
-
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
-    e.preventDefault();
-    setMobileOpen(false);
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
-    }
+  const toggleTheme = () => {
+    setTheme(theme === "dark" ? "light" : "dark");
   };
 
-  if (!mounted) return null;
+  useEffect(() => {
+    console.log(systemTheme);
+    
+    const sections = document.querySelectorAll("section");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      {
+        threshold: 0.5,
+      },
+    );
+
+    sections.forEach((section) => observer.observe(section));
+
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <nav
       id="navbar"
-      className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 py-4 px-6 ${
-        isScrolled
-          ? "bg-background/80 backdrop-blur-lg border-b border-border py-3"
-          : "bg-transparent"
-      }`}
+      className="fixed top-0 left-0 w-full z-50 transition-all duration-500 bg-background/80 backdrop-blur-lg border-b border-border py-3 px-6"
     >
       <div className="max-w-7xl mx-auto flex justify-between items-center">
         <div className="flex items-center">
-          <a href="#home" className="text-2xl font-black tracking-tighter">
-            <span className="gradient-text">{firstName}</span>
+          <a href="#home" className="text-2xl font-black">
+            <span className="text-primary">{firstName}</span>
             <span className="text-foreground">.{lastName}</span>
           </a>
         </div>
 
+        {/* Desktop Navigation */}
         <div className="hidden md:flex items-center space-x-8">
           {navItems.map((item) => (
             <a
               key={item.id}
               href={`#${item.id}`}
-              onClick={(e) => handleNavClick(e, item.id)}
-              className={`relative text-sm font-bold transition-colors ${
+              className={`relative text-sm font-semibold transition-colors duration-300 ${
                 activeSection === item.id
                   ? "text-primary"
-                  : "text-muted hover:text-foreground"
+                  : "text-muted-foreground hover:text-foreground"
               }`}
             >
               {item.label}
-              {activeSection === item.id && (
-                <span className="absolute -bottom-1 left-0 w-full h-0.5 bg-primary rounded-full" />
-              )}
+
+              <span
+                className={`absolute -bottom-1 left-0 h-0.5 rounded-full bg-primary transition-all duration-300 ${
+                  activeSection === item.id ? "w-full" : "w-0"
+                }`}
+              />
             </a>
           ))}
 
           {/* Theme Toggle */}
           <button
             onClick={toggleTheme}
-            className="p-2.5 rounded-xl bg-card border border-border hover:border-primary/50 transition-all"
-            aria-label="Toggle theme"
+            className="p-2.5 rounded-xl bg-card border border-border hover:border-primary/50 transition-all cursor-pointer"
           >
-            {theme === "dark" ? (
-              <Sun size={18} className="text-yellow-400" />
-            ) : (
+            {theme === "light" ? (
               <Moon size={18} className="text-primary" />
+            ) : (
+              <Sun size={18} className="text-yellow-400" />
             )}
           </button>
         </div>
 
         <button className="hidden md:block bg-primary text-white px-6 py-2 rounded-full text-sm font-black hover:opacity-90 transition-opacity">
-          Hire Me
+          Campanile
         </button>
 
-        {/* Mobile Toggle */}
+        {/* Mobile Action Controls */}
         <div className="md:hidden flex items-center gap-3">
           <button
             onClick={toggleTheme}
@@ -143,7 +122,7 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Menu */}
+      {/* Mobile Dropdown Menu */}
       {mobileOpen && (
         <div className="md:hidden absolute top-full left-0 w-full bg-background/95 backdrop-blur-lg border-b border-border py-4 px-6">
           <div className="flex flex-col space-y-3">
@@ -151,7 +130,6 @@ export default function Navbar() {
               <a
                 key={item.id}
                 href={`#${item.id}`}
-                onClick={(e) => handleNavClick(e, item.id)}
                 className={`py-3 px-4 rounded-xl text-sm font-bold transition-all ${
                   activeSection === item.id
                     ? "bg-primary/10 text-primary"

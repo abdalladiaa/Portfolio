@@ -2,13 +2,8 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import {
-  GraduationCap,
-  Briefcase,
-  Rocket,
-  Code2,
-} from "lucide-react";
-import { FaDribbble, FaGithub, FaLinkedin, FaTwitter } from "react-icons/fa";
+import { GraduationCap, Briefcase, Rocket, Code2 } from "lucide-react";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { portfolioData } from "@/userData/portfolio-data";
 
 export default function About() {
@@ -37,12 +32,11 @@ export default function About() {
             Who I Am
           </span>
           <h2 className="text-5xl font-black mb-4">
-            About{" "}
-            <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-              Abdalla Diaa
-            </span>
+            {/* تم إستخدام الـ Global Gradient هنا ليطابق الهوية البصرية */}
+            <span className="gradient-text">About</span>{" "}
+            <span className="text-foreground">{personal.name}</span>
           </h2>
-          <div className="w-24 h-1.5 bg-gradient-to-r from-primary to-secondary mx-auto rounded-full"></div>
+          <div className="w-24 h-1.5 bg-primary mx-auto rounded-full"></div>
         </motion.div>
 
         {/* Main Content Grid */}
@@ -58,7 +52,7 @@ export default function About() {
             {/* Personal Story */}
             <div className="relative">
               {/* Large decorative quote */}
-              <div className="absolute -top-4 -left-2 text-8xl text-primary/10 font-serif leading-none">
+              <div className="absolute -top-4 -left-2 text-8xl text-primary/10 font-serif leading-none select-none">
                 "
               </div>
 
@@ -67,7 +61,8 @@ export default function About() {
                   I love turning ideas into{" "}
                   <span className="text-primary">digital reality</span>
                 </h3>
-                <p className="text-lg text-muted leading-relaxed">
+                {/* FIXED: text-muted -> text-muted-foreground */}
+                <p className="text-lg text-muted-foreground leading-relaxed">
                   {about.bio}
                 </p>
               </div>
@@ -130,7 +125,7 @@ export default function About() {
                       hidden: { opacity: 0, x: -20 },
                       show: { opacity: 1, x: 0 },
                     }}
-                    className="flex items-center gap-3 text-muted"
+                    className="flex items-center gap-3 text-muted-foreground"
                   >
                     <span
                       className={`w-2 h-2 ${service.color} rounded-full`}
@@ -170,7 +165,7 @@ export default function About() {
                 <div className="mt-3">
                   <p>
                     <span className="text-purple-400">const</span>{" "}
-                    <span className="text-blue-400">abdalla</span> = {"{"}
+                    <span className="text-blue-400">abdalla</span>
                   </p>
                   <p className="ml-4">
                     <span className="text-green-400">name</span>:{" "}
@@ -185,7 +180,10 @@ export default function About() {
                   </p>
                   <p className="ml-4">
                     <span className="text-green-400">location</span>:{" "}
-                    <span className="text-yellow-400">"{personal.location}"</span>,
+                    <span className="text-yellow-400">
+                      "{personal.location}"
+                    </span>
+                    ,
                   </p>
                   <p className="ml-4">
                     <span className="text-green-400">skills</span>: [
@@ -236,7 +234,7 @@ export default function About() {
                   label: "Passion",
                   value: "100%",
                   color: "hover:border-secondary",
-                  textCol: "text-secondary",
+                  textCol: "text-muted-foreground",
                 },
                 {
                   label: "Status",
@@ -249,10 +247,13 @@ export default function About() {
                   key={idx}
                   className={`bg-card glass rounded-2xl p-5 text-center transition-all duration-300 shadow-sm ${stat.color}`}
                 >
-                  <div className={`text-xl md:text-3xl font-black ${stat.textCol} mb-1`}>
+                  <div
+                    className={`text-xl md:text-3xl font-black ${stat.textCol} mb-1`}
+                  >
                     {stat.value}
                   </div>
-                  <div className="text-[10px] md:text-sm text-muted font-medium uppercase tracking-wider">
+                  {/* FIXED: text-muted -> text-muted-foreground */}
+                  <div className="text-[10px] md:text-sm text-muted-foreground font-medium uppercase tracking-wider">
                     {stat.label}
                   </div>
                 </div>

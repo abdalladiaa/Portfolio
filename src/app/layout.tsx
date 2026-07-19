@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import "./globals.css";
-
-import { ThemeProvider } from "@/components/ThemeProvider";
 import { Geist } from "next/font/google";
 import { cn } from "@/lib/utils";
+import { ThemeProvider } from "@/components/ThemeProvider";
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'});
+const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 
 export const metadata: Metadata = {
   title: "Abdalla Diaa | Frontend Developer Portfolio",
@@ -23,13 +22,26 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
-    <html lang="en" data-theme="dark" suppressHydrationWarning className={cn("font-sans", geist.variable)}>
-      <body className="min-h-screen bg-background text-foreground font-sans antialiased transition-colors duration-300">
-        <ThemeProvider>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={cn(
+        "scroll-smooth selection:bg-primary selection:text-white",
+        "font-sans",
+        geist.variable,
+      )}
+    >
+      <body
+        className={cn(
+          "min-h-screen bg-background text-foreground overflow-x-hidden transition-colors duration-300",
+          geist.className,
+        )}
+      >
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           {children}
         </ThemeProvider>
       </body>

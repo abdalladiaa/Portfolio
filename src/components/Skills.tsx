@@ -9,7 +9,7 @@ import {
   SiVite, SiGit, SiDocker, SiPostman,
   SiBootstrap, SiFigma, SiReactquery, SiReactrouter,
   SiAxios, SiZod,
-  SiN8N
+  SiN8N, SiNodedotjs, SiExpress, SiMongodb
 } from "react-icons/si";
 import { TbLock, TbComponents } from "react-icons/tb";
 import { Cpu, Code2, Layout, Zap, Database } from "lucide-react";
@@ -39,7 +39,12 @@ const getIcon = (skillName: string) => {
     "Context API": <Database className="text-[#61DAFB]" />,
     "React Hook Form + Zod": <SiZod className="text-[#EC5990]" />,
     "Git & GitHub": <SiGit className="text-[#F05032]" />,
-    "REST APIs & Axios": <SiAxios className="text-[#5A29E4]" />,
+    "Axios": <SiAxios className="text-[#5A29E4]" />,
+    "Node.js": <SiNodedotjs className="text-[#5FA04E]" />,
+    "Express": <SiExpress className="text-foreground" />,
+    "MongoDB": <SiMongodb className="text-[#00A35C]" />,
+    "REST APIs": <Code2 className="text-primary" />,
+    "SQL (learning)": <Database className="text-primary" />,
     "Docker": <SiDocker className="text-[#2496ED]" />,
     "Vite": <SiVite className="text-[#646CFF]" />,
     "n8n": <SiN8N className="text-[#FF6D5A]" />,
@@ -50,12 +55,11 @@ const getIcon = (skillName: string) => {
 
 export default function Skills() {
   const { skills } = portfolioData;
-  const [sanitySkills, setSanitySkills] = React.useState(null);
 
   const categories = [
-    { title: "Development", items: skills.frontend, icon: <Layout size={20} /> },
-    { title: "Styling & Motion", items: skills.styling, icon: <Zap size={20} /> },
-    { title: "Tools & DevOps", items: [...skills.stateManagement, ...skills.toolsWorkflow], icon: <Code2 size={20} /> },
+    { title: "Backend", items: skills.backend, icon: <Database size={20} /> },
+    { title: "Frontend", items: [...skills.frontend, ...skills.styling], icon: <Layout size={20} /> },
+    { title: "Tools & State", items: [...skills.stateManagement, ...skills.toolsWorkflow], icon: <Code2 size={20} /> },
   ];
 
   return (

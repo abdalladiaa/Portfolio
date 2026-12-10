@@ -7,7 +7,7 @@ import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { portfolioData } from "@/userData/portfolio-data";
 
 export default function About() {
-  const { about, personal, social: socialData } = portfolioData;
+  const { about, personal, projects, social: socialData } = portfolioData;
 
   return (
     <section
@@ -76,7 +76,7 @@ export default function About() {
               </div>
               <div className="flex items-center gap-2 bg-card px-4 py-2 rounded-full border border-border transition-colors hover:bg-card/80">
                 <Briefcase className="w-4 h-4 text-secondary" />
-                <span className="text-sm font-medium">+15 Projects</span>
+                <span className="text-sm font-medium">{projects.length} Featured Projects</span>
               </div>
             </div>
 
@@ -103,15 +103,15 @@ export default function About() {
               >
                 {[
                   {
-                    text: "Full-stack web development with React & Next.js",
+                    text: "Full-stack web development with React and Next.js",
                     color: "bg-primary",
                   },
                   {
-                    text: "Modern and attractive UI design",
+                    text: "REST API development with Node.js and Express",
                     color: "bg-secondary",
                   },
                   {
-                    text: "Performance and load speed optimization",
+                    text: "Data modeling with MongoDB and Mongoose",
                     color: "bg-orange-500",
                   },
                   {
@@ -174,7 +174,7 @@ export default function About() {
                   <p className="ml-4">
                     <span className="text-green-400">title</span>:{" "}
                     <span className="text-yellow-400">
-                      "Frontend Developer"
+                      "{personal.title}"
                     </span>
                     ,
                   </p>
@@ -194,24 +194,13 @@ export default function About() {
                   </p>
                   <p className="ml-8">
                     <span className="text-yellow-400">"TypeScript"</span>,{" "}
-                    <span className="text-yellow-400">"Tailwind"</span>
+                    <span className="text-yellow-400">"Node.js"</span>,
+                  </p>
+                  <p className="ml-8">
+                    <span className="text-yellow-400">"Express"</span>,{" "}
+                    <span className="text-yellow-400">"MongoDB"</span>
                   </p>
                   <p className="ml-4">],</p>
-                  <p className="ml-4">
-                    <span className="text-green-400">passion</span>:{" "}
-                    <span className="text-yellow-400">
-                      "Creating pixel-perfect UIs"
-                    </span>
-                    ,
-                  </p>
-                  <p className="ml-4">
-                    <span className="text-green-400">available</span>:{" "}
-                    <span className="text-blue-400">true</span>,
-                  </p>
-                  <p className="ml-4">
-                    <span className="text-green-400">hireable</span>:{" "}
-                    <span className="text-blue-400">true</span>
-                  </p>
                   <p>{"};"}</p>
                   <p className="mt-4">
                     <span className="text-purple-400">export default</span>{" "}
@@ -219,45 +208,6 @@ export default function About() {
                   </p>
                 </div>
               </div>
-            </div>
-
-            {/* Quick Stats Row */}
-            <div className="grid grid-cols-3 gap-4">
-              {[
-                {
-                  label: "Projects",
-                  value: "15+",
-                  color: "hover:border-primary",
-                  textCol: "text-primary",
-                },
-                {
-                  label: "Passion",
-                  value: "100%",
-                  color: "hover:border-secondary",
-                  textCol: "text-muted-foreground",
-                },
-                {
-                  label: "Status",
-                  value: personal.availableForWork ? "Active" : "Busy",
-                  color: "hover:border-orange-500",
-                  textCol: "text-orange-500",
-                },
-              ].map((stat, idx) => (
-                <div
-                  key={idx}
-                  className={`bg-card glass rounded-2xl p-5 text-center transition-all duration-300 shadow-sm ${stat.color}`}
-                >
-                  <div
-                    className={`text-xl md:text-3xl font-black ${stat.textCol} mb-1`}
-                  >
-                    {stat.value}
-                  </div>
-                  {/* FIXED: text-muted -> text-muted-foreground */}
-                  <div className="text-[10px] md:text-sm text-muted-foreground font-medium uppercase tracking-wider">
-                    {stat.label}
-                  </div>
-                </div>
-              ))}
             </div>
 
             {/* Social Links */}

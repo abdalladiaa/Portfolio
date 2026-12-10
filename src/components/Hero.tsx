@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowRight, Download } from "lucide-react";
+import { ArrowRight, ExternalLink } from "lucide-react";
 import { portfolioData } from "@/userData/portfolio-data";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 
@@ -55,8 +55,8 @@ export default function Hero() {
             transition={{ delay: 0.3 }}
             className="text-5xl md:text-7xl lg:text-8xl font-black leading-tight mb-6"
           >
-            Design <br />
-            <span className="text-primary">Experiences.</span>
+            Full-Stack <br />
+            <span className="text-primary">Developer.</span>
           </motion.h1>
 
           <motion.p
@@ -67,7 +67,7 @@ export default function Hero() {
           >
             I&apos;m{" "}
             <span className="text-primary font-bold">{personal.name}</span>,{" "}
-            {personal.tagline} {personal.subtitle}
+            {personal.subtitle} {personal.tagline}
           </motion.p>
 
           {/* Action Buttons */}
@@ -88,17 +88,20 @@ export default function Hero() {
               />
             </button>
 
-            <a
-              href="https://drive.google.com/uc?export=download&id=16Ly0Y-JaAmLyXvAKU5-FVw0qmPPl8MUs"
-              download
-              className="glass group text-foreground px-6 md:px-8 py-3 md:py-4 rounded-2xl font-bold flex items-center space-x-3 transition-all duration-300 hover:bg-card/80 border border-border active:scale-95 cursor-pointer"
-            >
-              <Download
-                size={20}
-                className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110"
-              />
-              <span>Resume</span>
-            </a>
+            {personal.resumeUrl && (
+              <a
+                href={personal.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="glass group text-foreground px-6 md:px-8 py-3 md:py-4 rounded-2xl font-bold flex items-center space-x-3 transition-all duration-300 hover:bg-card/80 border border-border active:scale-95 cursor-pointer"
+              >
+                <ExternalLink
+                  size={20}
+                  className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110"
+                />
+                <span>View Resume</span>
+              </a>
+            )}
           </motion.div>
 
           {/* Social Links */}
@@ -153,7 +156,7 @@ export default function Hero() {
               <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent opacity-80 lg:opacity-60 lg:group-hover:opacity-20 transition-opacity duration-700" />
 
               <div className="absolute bottom-6 left-6 right-6 lg:bottom-10 lg:left-10 lg:right-10 p-5 lg:p-8 glass rounded-2xl lg:rounded-3xl border border-border backdrop-blur-md transition-all duration-700">
-                <h3 className="text-xl lg:text-2xl font-bold mb-1 lg:mb-2 text-foreground truncate">
+                <h3 className="text-lg lg:text-2xl font-bold mb-1 lg:mb-2 text-foreground leading-tight">
                   {personal.title}
                 </h3>
                 <p className="text-xs lg:text-sm text-muted-foreground flex items-center gap-2">

@@ -7,11 +7,11 @@ import { ExternalLink, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import { FaGithub } from "react-icons/fa";
 
-export default function Projects() {
+export default function Projects({ localImages }: { localImages: string[] }) {
   const { projects } = portfolioData;
   const [activeFilter, setActiveFilter] = useState("All");
 
-  const filters = ["All", "Next.js", "React", "Vanila JS", "HTML & CSS"];
+  const filters = ["All", "Backend", "Next.js", "React", "Vanilla JS", "HTML & CSS"];
 
   const filteredProjects = activeFilter === "All" 
     ? projects 
@@ -19,9 +19,10 @@ export default function Projects() {
         const tags = p.tags.map(t => t.toLowerCase());
         const filter = activeFilter.trim().toLowerCase();
 
+        if (filter === "backend") return "category" in p && p.category === "Backend";
         if (filter === "next.js") return tags.includes("next.js");
         if (filter === "react") return tags.includes("react");
-        if (filter === "vanila js") return tags.includes("javascript") || tags.includes("js");
+        if (filter === "vanilla js") return tags.includes("javascript") || tags.includes("js");
         if (filter === "html & css") return tags.some(t => ["html5", "css3", "html", "css", "bootstrap"].includes(t));
         return false;
       });
@@ -75,9 +76,7 @@ export default function Projects() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project, index) => {
-              const screenshotUrl = project.liveUrl 
-                ? `https://api.microlink.io?url=${encodeURIComponent(project.liveUrl)}&screenshot=true&meta=false&embed=screenshot.url`
-                : project.image;
+              const screenshotUrl = project.image && localImages.includes(project.image) ? project.image : null;
 
               return (
                 <motion.div
@@ -96,33 +95,19 @@ export default function Projects() {
                   {/* Project Image */}
                   <div className="relative aspect-[16/10] overflow-hidden">
                     <div className="absolute inset-0 bg-primary/5 group-hover:bg-transparent transition-colors duration-500 z-10" />
-                    <Image
-                      src={screenshotUrl}
-                      alt={project.title}
-                      fill
-                      className="object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
-                      unoptimized={!!project.liveUrl}
-                    />
-                    
-                    {/* Hover Overlay */}
-                    <div className="absolute inset-0 bg-background/60 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-all duration-500 z-20 flex items-center justify-center gap-4">
-                      <a 
-                        href={project.githubUrl} 
-                        target="_blank" 
-                        rel="noopener noreferrer" 
-                        className="p-4 bg-white/10 hover:bg-white/20 rounded-2xl text-white transition-all transform translate-y-4 group-hover:translate-y-0"
-                      >
-                        <FaGithub size={24} />
-                      </a>
-                      <a 
-                        href={project.liveUrl} 
-                        target="_blank" 
-                        rel="noopener noreferrer" 
-                        className="p-4 bg-primary hover:bg-primary/90 rounded-2xl text-white transition-all transform translate-y-4 group-hover:translate-y-0 delay-75"
-                      >
-                        <ExternalLink size={24} />
-                      </a>
-                    </div>
+                    {screenshotUrl ? (
+                      <Image
+                        src={screenshotUrl}
+                        alt={`${project.title} screenshot`}
+                        fill
+                        sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                        className="object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
+                      />
+                    ) : (
+                      <div aria-hidden="true" className="absolute inset-0 grid place-content-center bg-gradient-to-br from-primary/15 to-secondary/10 px-6 text-center text-xl font-black text-foreground">
+                        {project.title}
+                      </div>
+                    )}
                   </div>
 
                   {/* Project Info */}
@@ -135,7 +120,7 @@ export default function Projects() {
                       <ArrowUpRight className="text-slate-400 group-hover:text-primary group-hover:rotate-45 transition-all duration-500" />
                     </div>
                     
-                    <p className="text-slate-500 dark:text-slate-400 text-sm leading-relaxed mb-6 line-clamp-2">
+                    <p className="text-slate-500 dark:text-slate-400 text-sm leading-relaxed mb-6">
                       {project.shortDesc}
                     </p>
 
@@ -145,6 +130,28 @@ export default function Projects() {
                           {tag}
                         </span>
                       ))}
+                    </div>
+                    <div className="mt-5 flex flex-wrap gap-3">
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${project.title} source code on GitHub`}
+                        className="inline-flex items-center gap-2 rounded-xl border border-border px-3 py-2 text-sm font-semibold hover:border-primary"
+                      >
+                        <FaGithub aria-hidden="true" /> Code
+                      </a>
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${project.title} live demo`}
+                          className="inline-flex items-center gap-2 rounded-xl bg-primary px-3 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
+                        >
+                          <ExternalLink size={16} aria-hidden="true" /> Live Demo
+                        </a>
+                      )}
                     </div>
                   </div>
                 </motion.div>

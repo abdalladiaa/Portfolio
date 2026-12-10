@@ -3,21 +3,14 @@ import "./globals.css";
 import { Geist } from "next/font/google";
 import { cn } from "@/lib/utils";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { portfolioData } from "@/userData/portfolio-data";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 
 export const metadata: Metadata = {
-  title: "Abdalla Diaa | Frontend Developer Portfolio",
-  description:
-    "Modern, premium portfolio of Abdalla Diaa, a Frontend Developer specialized in React, Next.js, and high-end animations.",
-  keywords: [
-    "Frontend Developer",
-    "React",
-    "Next.js",
-    "Portfolio",
-    "Abdalla Diaa",
-    "Web Development",
-  ],
+  title: portfolioData.seo.title,
+  description: portfolioData.seo.description,
+  keywords: portfolioData.seo.keywords,
 };
 
 export default function RootLayout({

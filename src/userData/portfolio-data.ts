@@ -6,15 +6,15 @@ export const portfolioData = {
 
   personal: {
     name: "Abdalla Diaa",
-    title: "Front-End Developer",
-    subtitle: "Computer Science Student @ Benha University",
-    tagline: "I build fast, accessible, and modern user interfaces.",
+    title: "Full-Stack Developer",
+    subtitle: "a computer science student at Benha University.",
+    tagline: "I build web apps with React and Next.js, and REST APIs with Node.js, Express, and MongoDB.",
     email: "abdallazx009@gmail.com",
     phone: "+201018639402",
     location: "Egypt",
     availableForWork: true,
     avatar: "/abdalla_diaa_profile.JPG",
-    resumeUrl: "/assets/resume.pdf",
+    resumeUrl: "", // Add a signed-out-tested Drive viewer link here.
   },
 
   social: {
@@ -25,12 +25,12 @@ export const portfolioData = {
   },
 
   about: {
-    bio: "Motivated Front-End Developer and Computer Science student at Benha University with hands-on experience building 15+ responsive web applications, including social media and e-commerce platforms. Proficient in React, Next.js, TypeScript, and Tailwind CSS. Passionate about crafting fast, accessible, and modern user interfaces with clean, maintainable code.",
+    bio: "I study computer science at Benha University. My projects range from e-commerce and social media interfaces to a Node.js and Express API for an anonymous messaging app. I use MongoDB in that project and am currently practicing SQL.",
     highlights: [
-      "15+ responsive web applications built",
-      "Currently in the Next.js phase of a full-stack track",
+      "Personal projects in frontend and backend development",
+      "Currently studying Next.js and practicing SQL",
       "Strong CS fundamentals: Algorithms, Data Structures, OOP",
-      "Open to junior frontend opportunities in Egypt and the Gulf",
+      "Interested in backend and full-stack internships",
     ],
   },
 
@@ -83,6 +83,13 @@ export const portfolioData = {
   ],
 
   skills: {
+    backend: [
+      { name: "Node.js" },
+      { name: "Express" },
+      { name: "MongoDB" },
+      { name: "REST APIs" },
+      { name: "SQL (learning)" },
+    ],
     frontend: [
       { name: "HTML5", level: 90 },
       { name: "CSS3", level: 85 },
@@ -106,7 +113,7 @@ export const portfolioData = {
     ],
     toolsWorkflow: [
       { name: "Git & GitHub", level: 85 },
-      { name: "REST APIs & Axios", level: 85 },
+      { name: "Axios", level: 85 },
       { name: "React Router", level: 85 },
       { name: "React Hook Form + Zod", level: 80 },
       { name: "NextAuth", level: 70 },
@@ -121,6 +128,19 @@ export const portfolioData = {
   },
 
   projects: [
+    {
+      id: "ngl-backend",
+      title: "NGL App Backend",
+      shortDesc:
+        "A REST API for anonymous messaging between signed-in users. The inbox omits sender IDs, and recipients can send an identity request that the sender can accept.",
+      tags: ["Node.js", "Express", "MongoDB", "Mongoose", "Redis", "Zod"],
+      type: "Backend API",
+      category: "Backend",
+      liveUrl: null,
+      githubUrl: "https://github.com/abdalladiaa/NGL-App-BackEnd-Assignment",
+      image: "/assets/projects/ngl-backend.png",
+      featured: true,
+    },
     {
       id: "proj-1",
       title: "FreshCart — E-commerce Web App",
@@ -304,9 +324,9 @@ export const portfolioData = {
     },
     {
       id: "svc-3",
-      title: "API Integration",
+      title: "Backend Development",
       description:
-        "Integrating REST APIs efficiently using Axios and React Query for optimal data fetching and caching.",
+        "Building REST APIs with Node.js and Express, with MongoDB for data storage and Zod for input validation.",
       icon: "zap",
     },
   ],
@@ -314,22 +334,25 @@ export const portfolioData = {
   contact: {
     heading: "Let's Work Together",
     subheading:
-      "Open to junior frontend roles, freelance projects, and collaborations.",
+      "Interested in backend and full-stack internships.",
     email: "abdallazx009@gmail.com",
     preferredContact: "email",
   },
 
   seo: {
-    title: "Abdalla Diaa — Front-End Developer",
+    title: "Abdalla Diaa | Full-Stack Developer",
     description:
-      "Front-End Developer and CS student specializing in React, Next.js, and TypeScript. Building fast, accessible, and modern web applications.",
+      "Computer science student at Benha University building web apps with React and Next.js and REST APIs with Node.js, Express, and MongoDB.",
     keywords: [
-      "Front-End Developer",
+      "Full-Stack Developer",
+      "Backend Development",
+      "Node.js",
+      "Express",
+      "MongoDB",
       "React Developer",
       "Next.js",
       "TypeScript",
       "Web Developer Egypt",
-      "Junior Frontend Developer",
     ],
     ogImage: "/assets/og-image.png",
   },

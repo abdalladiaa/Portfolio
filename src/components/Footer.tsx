@@ -2,7 +2,7 @@
 
 import React from "react";
 import { portfolioData } from "@/userData/portfolio-data";
-import { Mail, Heart } from "lucide-react";
+import { Mail } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 
 export default function Footer() {
@@ -18,7 +18,7 @@ export default function Footer() {
               {personal.name.toUpperCase()}
             </h2>
             <p className="text-slate-500 text-sm font-medium">
-              © {currentYear} — Designed & Built with passion
+              © {currentYear} {personal.name}
             </p>
           </div>
 
@@ -35,7 +35,7 @@ export default function Footer() {
           </div>
 
           <div className="flex items-center gap-2 text-slate-500 text-sm font-bold">
-            Built with <Heart size={14} className="text-primary fill-primary" /> using Next.js
+            Built with Next.js
           </div>
         </div>
       </div>

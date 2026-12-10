@@ -95,9 +95,9 @@ export default function Navbar() {
           </button>
         </div>
 
-        <button className="hidden md:block bg-primary text-white px-6 py-2 rounded-full text-sm font-black hover:opacity-90 transition-opacity">
-          Campanile
-        </button>
+        <a href="#contact" className="hidden md:block bg-primary text-white px-6 py-2 rounded-full text-sm font-black hover:opacity-90 transition-opacity">
+          Get in Touch
+        </a>
 
         {/* Mobile Action Controls */}
         <div className="md:hidden flex items-center gap-3">
@@ -139,9 +139,9 @@ export default function Navbar() {
                 {item.label}
               </a>
             ))}
-            <button className="bg-primary text-white px-6 py-3 rounded-full text-sm font-black hover:opacity-90 transition-opacity mt-2">
-              Hire Me
-            </button>
+            <a href="#contact" onClick={() => setMobileOpen(false)} className="bg-primary text-white px-6 py-3 rounded-full text-sm font-black hover:opacity-90 transition-opacity mt-2 text-center">
+              Get in Touch
+            </a>
           </div>
         </div>
       )}

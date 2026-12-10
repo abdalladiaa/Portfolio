@@ -3,11 +3,11 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { portfolioData } from "@/userData/portfolio-data";
-import { Mail, Send, MessageSquare } from "lucide-react";
+import { Mail, Send, MessageSquare, Phone } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 
 export default function Contact() {
-  const { contact, social } = portfolioData;
+  const { contact, personal, social } = portfolioData;
 
   return (
     <section id="contact" className="py-32 relative overflow-hidden bg-background">
@@ -61,6 +61,22 @@ export default function Contact() {
                 <div>
                   <p className="text-xs font-black text-slate-500 uppercase tracking-widest mb-1">Email Me</p>
                   <p className="text-lg font-bold text-foreground group-hover:text-primary transition-colors">{contact.email}</p>
+                </div>
+              </motion.a>
+
+              <motion.a
+                href={`tel:${personal.phone}`}
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                className="flex items-center gap-6 p-6 glass rounded-3xl border border-border group hover:border-primary/30 transition-all duration-300 shadow-sm hover:shadow-lg"
+              >
+                <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center group-hover:bg-primary transition-colors duration-500">
+                  <Phone className="text-primary group-hover:text-white" />
+                </div>
+                <div>
+                  <p className="text-xs font-black text-slate-500 uppercase tracking-widest mb-1">Call Me</p>
+                  <p className="text-lg font-bold text-foreground group-hover:text-primary transition-colors">{personal.phone}</p>
                 </div>
               </motion.a>
 

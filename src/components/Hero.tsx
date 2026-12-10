@@ -149,6 +149,7 @@ export default function Hero() {
                 src={personal.avatar}
                 alt={personal.name}
                 fill
+                sizes="(min-width: 1024px) 500px, (min-width: 640px) 380px, 280px"
                 priority
                 className="object-cover lg:grayscale lg:group-hover:grayscale-0 transition-all duration-700 ease-in-out scale-110 group-hover:scale-100"
               />

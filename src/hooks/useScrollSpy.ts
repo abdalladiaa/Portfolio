@@ -1,0 +1,26 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
+export function useScrollSpy(sectionIds: string[]) {
+  const [activeSection, setActiveSection] = useState(sectionIds[0]);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      {
+        threshold: 0.5,
+      }
+    );
+
+    return () => observer.disconnect();
+  }, [sectionIds]);
+
+  return activeSection;
+}

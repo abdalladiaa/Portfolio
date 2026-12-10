@@ -1,14 +1,19 @@
 "use client";
 import { Sun, Moon, Menu, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { portfolioData } from "@/userData/portfolio-data";
 import { useTheme } from "next-themes";
+
+const subscribe = () => () => {};
+const getClientSnapshot = () => true;
+const getServerSnapshot = () => false;
 
 const navItems = [
   { id: "home", label: "Home" },
   { id: "about", label: "About" },
   { id: "skills", label: "Skills" },
   { id: "projects", label: "Projects" },
+  { id: "experience", label: "Experience" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -16,17 +21,20 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const { personal } = portfolioData;
-  const { setTheme, theme , systemTheme } = useTheme();
+  const { setTheme, resolvedTheme } = useTheme();
+  const mounted = useSyncExternalStore(
+    subscribe,
+    getClientSnapshot,
+    getServerSnapshot,
+  );
 
   const [firstName, lastName] = personal.name.split(" ");
 
   const toggleTheme = () => {
-    setTheme(theme === "dark" ? "light" : "dark");
+    setTheme(resolvedTheme === "dark" ? "light" : "dark");
   };
 
   useEffect(() => {
-    console.log(systemTheme);
-    
     const sections = document.querySelectorAll("section");
 
     const observer = new IntersectionObserver(
@@ -50,23 +58,23 @@ export default function Navbar() {
   return (
     <nav
       id="navbar"
-      className="fixed top-0 left-0 w-full z-50 transition-all duration-500 bg-background/80 backdrop-blur-lg border-b border-border py-3 px-6"
+      className="fixed top-0 left-0 w-full z-50 border-b border-border bg-background/85 px-4 py-3 backdrop-blur-xl transition-all duration-500 sm:px-6"
     >
-      <div className="max-w-7xl mx-auto flex justify-between items-center">
-        <div className="flex items-center">
-          <a href="#home" className="text-2xl font-black">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
+        <div className="flex min-w-0 items-center">
+          <a href="#home" className="whitespace-nowrap text-xl font-black sm:text-2xl">
             <span className="text-primary">{firstName}</span>
             <span className="text-foreground">.{lastName}</span>
           </a>
         </div>
 
         {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center space-x-8">
+        <div className="hidden items-center gap-5 lg:flex xl:gap-8">
           {navItems.map((item) => (
             <a
               key={item.id}
               href={`#${item.id}`}
-              className={`relative text-sm font-semibold transition-colors duration-300 ${
+              className={`relative whitespace-nowrap text-sm font-semibold transition-colors duration-300 ${
                 activeSection === item.id
                   ? "text-primary"
                   : "text-muted-foreground hover:text-foreground"
@@ -85,9 +93,10 @@ export default function Navbar() {
           {/* Theme Toggle */}
           <button
             onClick={toggleTheme}
+            aria-label="Toggle theme"
             className="p-2.5 rounded-xl bg-card border border-border hover:border-primary/50 transition-all cursor-pointer"
           >
-            {theme === "light" ? (
+            {!mounted || resolvedTheme === "light" ? (
               <Moon size={18} className="text-primary" />
             ) : (
               <Sun size={18} className="text-yellow-400" />
@@ -95,18 +104,18 @@ export default function Navbar() {
           </button>
         </div>
 
-        <a href="#contact" className="hidden md:block bg-primary text-white px-6 py-2 rounded-full text-sm font-black hover:opacity-90 transition-opacity">
+        <a href="#contact" className="hidden shrink-0 rounded-full bg-primary px-5 py-2.5 text-sm font-black text-white transition-opacity hover:opacity-90 lg:block xl:px-6">
           Get in Touch
         </a>
 
         {/* Mobile Action Controls */}
-        <div className="md:hidden flex items-center gap-3">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3 lg:hidden">
           <button
             onClick={toggleTheme}
-            className="p-2.5 rounded-xl bg-card border border-border transition-all"
+            className="rounded-xl border border-border bg-card p-2.5 transition-all"
             aria-label="Toggle theme"
           >
-            {theme === "dark" ? (
+            {mounted && resolvedTheme === "dark" ? (
               <Sun size={18} className="text-yellow-400" />
             ) : (
               <Moon size={18} className="text-primary" />
@@ -114,8 +123,10 @@ export default function Navbar() {
           </button>
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="p-2.5 rounded-xl bg-card border border-border text-foreground"
+            className="rounded-xl border border-border bg-card p-2.5 text-foreground transition-colors hover:border-primary/50"
             aria-label="Toggle menu"
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-menu"
           >
             {mobileOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -124,22 +135,26 @@ export default function Navbar() {
 
       {/* Mobile Dropdown Menu */}
       {mobileOpen && (
-        <div className="md:hidden absolute top-full left-0 w-full bg-background/95 backdrop-blur-lg border-b border-border py-4 px-6">
-          <div className="flex flex-col space-y-3">
+        <div
+          id="mobile-menu"
+          className="absolute left-0 top-full w-full border-b border-border bg-background/95 px-4 pb-5 pt-3 shadow-xl backdrop-blur-xl sm:px-6 lg:hidden"
+        >
+          <div className="mx-auto flex max-w-7xl flex-col gap-1">
             {navItems.map((item) => (
               <a
                 key={item.id}
                 href={`#${item.id}`}
-                className={`py-3 px-4 rounded-xl text-sm font-bold transition-all ${
+                onClick={() => setMobileOpen(false)}
+                className={`flex min-h-11 items-center rounded-xl px-4 py-3 text-sm font-bold transition-colors ${
                   activeSection === item.id
                     ? "bg-primary/10 text-primary"
-                    : "text-muted hover:bg-card hover:text-foreground"
+                    : "text-muted-foreground hover:bg-card hover:text-foreground"
                 }`}
               >
                 {item.label}
               </a>
             ))}
-            <a href="#contact" onClick={() => setMobileOpen(false)} className="bg-primary text-white px-6 py-3 rounded-full text-sm font-black hover:opacity-90 transition-opacity mt-2 text-center">
+            <a href="#contact" onClick={() => setMobileOpen(false)} className="mt-2 flex min-h-11 items-center justify-center rounded-xl bg-primary px-6 py-3 text-sm font-black text-primary-foreground transition-opacity hover:opacity-90">
               Get in Touch
             </a>
           </div>

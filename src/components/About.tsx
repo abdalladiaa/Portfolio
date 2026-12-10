@@ -32,7 +32,6 @@ export default function About() {
             Who I Am
           </span>
           <h2 className="text-5xl font-black mb-4">
-            {/* تم إستخدام الـ Global Gradient هنا ليطابق الهوية البصرية */}
             <span className="gradient-text">About</span>{" "}
             <span className="text-foreground">{personal.name}</span>
           </h2>
@@ -166,6 +165,7 @@ export default function About() {
                   <p>
                     <span className="text-purple-400">const</span>{" "}
                     <span className="text-blue-400">abdalla</span>
+                    <span> = {"{"}</span>
                   </p>
                   <p className="ml-4">
                     <span className="text-green-400">name</span>:{" "}

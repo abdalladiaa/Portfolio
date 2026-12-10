@@ -25,12 +25,13 @@ export const portfolioData = {
   },
 
   about: {
-    bio: "I study computer science at Benha University. My projects range from e-commerce and social media interfaces to a Node.js and Express API for an anonymous messaging app. I use MongoDB in that project and am currently practicing SQL.",
+    bio: "Full-Stack Developer with one year of experience using JavaScript and TypeScript. I build backend applications with Node.js, Express.js, and MongoDB, and responsive web apps with React and Next.js. My work includes REST APIs, authentication, authorization, middleware, database management, and backend architecture.",
     highlights: [
-      "Personal projects in frontend and backend development",
-      "Currently studying Next.js and practicing SQL",
+      "One year of experience with JavaScript and TypeScript",
+      "Building responsive applications with React and Next.js",
+      "Developing REST APIs with Node.js, Express.js, and MongoDB",
       "Strong CS fundamentals: Algorithms, Data Structures, OOP",
-      "Interested in backend and full-stack internships",
+      "Interested in backend and full-stack opportunities",
     ],
   },
 
@@ -57,9 +58,9 @@ export const portfolioData = {
   courses: [
     {
       id: "course-1",
-      name: "Full-Stack Web Development Track",
+      name: "Front-End Web Development Track",
       provider: "Route Academy",
-      period: "09/2025 – 09/2026",
+      period: "09/2025 – 04/2026",
       topics: [
         "HTML",
         "CSS",
@@ -82,13 +83,49 @@ export const portfolioData = {
     },
   ],
 
+  internships: [
+    {
+      id: "internship-petrojet",
+      role: "Software & IT Intern",
+      company: "Petrojet",
+      period: "06/2026 – 07/2026",
+      description:
+        "Gained exposure to software development, enterprise systems, and IT operations. Explored frontend-backend integration, databases, and networking fundamentals.",
+    },
+    {
+      id: "internship-petrobel",
+      role: "Technical Support Intern",
+      company: "Petrobel",
+      period: "08/2025 – 09/2025",
+      description:
+        "Gained hands-on exposure to technical support, troubleshooting, and IT operations. Learned to diagnose technical issues and assist users with hardware and software problems.",
+    },
+  ],
+
+  volunteering: [
+    {
+      id: "volunteer-science-in-code",
+      role: "Technical Front-End Volunteer",
+      organization: "Science in Code (SIC)",
+      period: "05/2026 – 09/2026",
+      location: "Faculty of Science, Benha University",
+      description:
+        "Enhanced front-end development skills through technical training, teamwork, and collaborative projects.",
+    },
+  ],
+
   skills: {
     backend: [
       { name: "Node.js" },
-      { name: "Express" },
+      { name: "Express.js" },
       { name: "MongoDB" },
+      { name: "Mongoose" },
+      { name: "Redis" },
       { name: "REST APIs" },
-      { name: "SQL (learning)" },
+      { name: "Authentication & Authorization" },
+      { name: "Middleware" },
+      { name: "SQL" },
+      { name: "PostgreSQL" },
     ],
     frontend: [
       { name: "HTML5", level: 90 },
@@ -113,16 +150,28 @@ export const portfolioData = {
     ],
     toolsWorkflow: [
       { name: "Git & GitHub", level: 85 },
+      { name: "AWS" },
+      { name: "n8n" },
+      { name: "VS Code" },
+      { name: "Antigravity" },
       { name: "Axios", level: 85 },
       { name: "React Router", level: 85 },
       { name: "React Hook Form + Zod", level: 80 },
       { name: "NextAuth", level: 70 },
     ],
+    softSkills: [
+      "Communication",
+      "Teamwork",
+      "Problem Solving",
+      "Time Management",
+    ],
     csFundamentals: [
       "Data Structures",
       "Algorithms",
       "OOP",
-      "Networking Basics",
+      "C++",
+      "Java",
+      "Basic Networking Concepts",
       "Operating Systems",
     ],
   },
@@ -132,7 +181,7 @@ export const portfolioData = {
       id: "ngl-backend",
       title: "NGL App Backend",
       shortDesc:
-        "A REST API for anonymous messaging between signed-in users. The inbox omits sender IDs, and recipients can send an identity request that the sender can accept.",
+        "A REST API for anonymous messaging with user authentication, message management, and Zod API validation. The inbox omits sender IDs, and recipients can request an identity reveal from the sender.",
       tags: ["Node.js", "Express", "MongoDB", "Mongoose", "Redis", "Zod"],
       type: "Backend API",
       category: "Backend",
@@ -205,32 +254,6 @@ export const portfolioData = {
         "Modern Dark Mode UI with seamless Framer Motion animations",
         "Dynamic blog system with category-based filtering",
         "Interactive search and newsletter integration for user engagement",
-      ],
-    },
-    {
-      id: "proj-4",
-      title: "Cosmos Space Dashboard",
-      shortDesc:
-        "An interactive dashboard for exploring space data and celestial bodies.",
-      longDesc:
-        "Built a high-performance space exploration platform that visualizes complex astronomical data. The application features a streamlined dashboard UI for tracking planets, moons, and space missions, focusing on data clarity and a modern aesthetic.",
-      tags: [
-        "REST API",
-        "javascript",
-        "Bootstrap",
-        "API Integration",
-        "Responsive Design",
-      ],
-      type: "Space Exploration",
-      liveUrl: "https://abdalladiaa.github.io/cosmos-space-dashboard",
-      githubUrl: "https://github.com/abdalladiaa/cosmos-space-dashboard",
-      image: "/assets/projects/cosmos-dashboard.png",
-      featured: true,
-      highlights: [
-        "Dynamic data rendering for planets and celestial missions",
-        "Modern dashboard layout with optimized information architecture",
-        "Fully responsive design using Tailwind CSS utility classes",
-        "Interactive UI components for seamless data navigation",
       ],
     },
     {

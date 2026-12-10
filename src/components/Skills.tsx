@@ -9,7 +9,7 @@ import {
   SiVite, SiGit, SiDocker, SiPostman,
   SiBootstrap, SiFigma, SiReactquery, SiReactrouter,
   SiAxios, SiZod,
-  SiN8N, SiNodedotjs, SiExpress, SiMongodb
+  SiN8N, SiNodedotjs, SiExpress, SiMongodb, SiRedis
 } from "react-icons/si";
 import { TbLock, TbComponents } from "react-icons/tb";
 import { Cpu, Code2, Layout, Zap, Database } from "lucide-react";
@@ -41,10 +41,13 @@ const getIcon = (skillName: string) => {
     "Git & GitHub": <SiGit className="text-[#F05032]" />,
     "Axios": <SiAxios className="text-[#5A29E4]" />,
     "Node.js": <SiNodedotjs className="text-[#5FA04E]" />,
-    "Express": <SiExpress className="text-foreground" />,
+    "Express.js": <SiExpress className="text-foreground" />,
     "MongoDB": <SiMongodb className="text-[#00A35C]" />,
+    "Redis": <SiRedis className="text-[#D82C20]" />,
+    "Mongoose": <Database className="text-[#880000]" />,
     "REST APIs": <Code2 className="text-primary" />,
-    "SQL (learning)": <Database className="text-primary" />,
+    "SQL": <Database className="text-primary" />,
+    "PostgreSQL": <Database className="text-[#4169E1]" />,
     "Docker": <SiDocker className="text-[#2496ED]" />,
     "Vite": <SiVite className="text-[#646CFF]" />,
     "n8n": <SiN8N className="text-[#FF6D5A]" />,
@@ -142,6 +145,23 @@ export default function Skills() {
             </span>
           ))}
         </motion.div>
+
+        <div className="mt-8 p-8 glass rounded-[35px] border border-border">
+          <div className="w-full text-center mb-5 flex items-center justify-center gap-2 text-slate-500">
+            <Code2 size={18} />
+            <span className="text-sm font-bold uppercase tracking-[0.2em]">Professional Skills</span>
+          </div>
+          <div className="flex flex-wrap justify-center gap-3">
+            {skills.softSkills.map((item) => (
+              <span
+                key={item}
+                className="px-5 py-2 rounded-xl bg-card border border-border text-xs font-bold text-slate-500 dark:text-slate-400"
+              >
+                {item}
+              </span>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

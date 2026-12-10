@@ -3,29 +3,26 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { portfolioData } from "@/userData/portfolio-data";
-import { ExternalLink, ArrowUpRight } from "lucide-react";
+import { ExternalLink, ArrowUpRight, LayoutGrid, Server } from "lucide-react";
 import Image from "next/image";
 import { FaGithub } from "react-icons/fa";
 
 export default function Projects({ localImages }: { localImages: string[] }) {
   const { projects } = portfolioData;
-  const [activeFilter, setActiveFilter] = useState("All");
+  const [activeFilter, setActiveFilter] = useState("Frontend");
 
-  const filters = ["All", "Backend", "Next.js", "React", "Vanilla JS", "HTML & CSS"];
+  const frontendCount = projects.filter(
+    (project) => !("category" in project && project.category === "Backend"),
+  ).length;
+  const filters = [
+    { label: "Frontend", count: frontendCount, icon: LayoutGrid },
+    { label: "Backend", count: projects.length - frontendCount, icon: Server },
+  ];
 
-  const filteredProjects = activeFilter === "All" 
-    ? projects 
-    : projects.filter(p => {
-        const tags = p.tags.map(t => t.toLowerCase());
-        const filter = activeFilter.trim().toLowerCase();
-
-        if (filter === "backend") return "category" in p && p.category === "Backend";
-        if (filter === "next.js") return tags.includes("next.js");
-        if (filter === "react") return tags.includes("react");
-        if (filter === "vanilla js") return tags.includes("javascript") || tags.includes("js");
-        if (filter === "html & css") return tags.some(t => ["html5", "css3", "html", "css", "bootstrap"].includes(t));
-        return false;
-      });
+  const filteredProjects = projects.filter((project) => {
+    const isBackend = "category" in project && project.category === "Backend";
+    return activeFilter === "Backend" ? isBackend : !isBackend;
+  });
 
   return (
     <section id="projects" className="py-24 relative overflow-hidden">
@@ -54,21 +51,58 @@ export default function Projects({ localImages }: { localImages: string[] }) {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="flex flex-wrap justify-center gap-2 p-2 glass max-w-2xl mx-auto rounded-[24px] border border-border"
+            className="mx-auto w-fit rounded-2xl border border-border bg-card/60 p-1.5 shadow-xl shadow-black/5 backdrop-blur-xl"
           >
-            {filters.map((filter) => (
-              <button
-                key={filter}
-                onClick={() => setActiveFilter(filter)}
-                className={`px-6 py-2.5 rounded-[18px] text-sm font-bold transition-all duration-300 ${
-                  activeFilter === filter 
-                    ? "bg-primary text-white shadow-lg shadow-primary/25" 
-                    : "text-slate-500 hover:text-foreground hover:bg-card/50"
-                }`}
-              >
-                {filter}
-              </button>
-            ))}
+            <div
+              role="group"
+              aria-label="Filter projects by category"
+              className="flex items-center gap-1"
+            >
+              {filters.map(({ label, count, icon: Icon }) => {
+                const isActive = activeFilter === label;
+
+                return (
+                  <button
+                    key={label}
+                    type="button"
+                    onClick={() => setActiveFilter(label)}
+                    aria-pressed={isActive}
+                    className={`relative flex min-w-[138px] items-center justify-center gap-2.5 rounded-xl px-4 py-3 text-sm font-bold transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:min-w-[156px] ${
+                      isActive
+                        ? "text-primary-foreground"
+                        : "text-muted-foreground hover:text-foreground"
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="active-project-filter"
+                        transition={{
+                          type: "spring",
+                          stiffness: 380,
+                          damping: 32,
+                        }}
+                        className="absolute inset-0 rounded-xl bg-primary shadow-lg shadow-primary/25"
+                      />
+                    )}
+                    <Icon
+                      size={17}
+                      aria-hidden="true"
+                      className="relative z-10"
+                    />
+                    <span className="relative z-10">{label}</span>
+                    <span
+                      className={`relative z-10 rounded-full px-2 py-0.5 text-[11px] leading-none ${
+                        isActive
+                          ? "bg-white/20 text-white"
+                          : "bg-muted text-muted-foreground"
+                      }`}
+                    >
+                      {count}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
           </motion.div>
         </div>
 
@@ -101,6 +135,7 @@ export default function Projects({ localImages }: { localImages: string[] }) {
                         alt={`${project.title} screenshot`}
                         fill
                         sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                        loading={project.id === "proj-1" ? "eager" : "lazy"}
                         className="object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
                       />
                     ) : (

@@ -7,6 +7,7 @@ import Skills from "@/components/Skills";
 import Expertise from "@/components/Expertise";
 import Projects from "@/components/Projects";
 import Education from "@/components/Education";
+import Experience from "@/components/Experience";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import { portfolioData } from "@/userData/portfolio-data";
@@ -26,6 +27,7 @@ export default async function Home() {
       <Skills/>
       <Expertise />
       <Projects localImages={localImages} />
+      <Experience />
       <Education />
       <Contact />
       <Footer />
